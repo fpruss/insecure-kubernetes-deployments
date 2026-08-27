@@ -1,0 +1,36 @@
+# imgscan build and development commands
+
+# Build the binary
+build:
+    go build -o imgscan .
+
+# Run tests
+test:
+    go test ./...
+
+# Format code
+fmt:
+    go fmt ./...
+
+# Vet code
+vet:
+    go vet ./...
+
+# Run linter
+lint:
+    golangci-lint run
+
+# Install linter (if not already installed)
+install-linter:
+    go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
+
+# Run all quality checks
+check: fmt vet lint test
+
+# Clean build artifacts
+clean:
+    rm -f imgscan
+
+# Show help
+help:
+    @just --list
